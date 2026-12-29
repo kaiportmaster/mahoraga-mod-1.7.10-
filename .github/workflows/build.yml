@@ -1,0 +1,33 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar el proyecto
+        id: proj
+        run: |
+          f=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$f" ]; then echo "Falta settings.gradle"; exit 1; fi
+          echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Compilar
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: |
+          echo "=== REPOSITORIO DEL PLUGIN ==="
+          curl -sSL -m 60 -w '\nHTTP %{http_code}\n' https://nexus.gtnewhorizons.com/repository/public/com/gtnewhorizons/retrofuturagradle/com.gtnewhorizons.retrofuturagradle.gradle.plugin/maven-metadata.xml || true
+          echo "=== FIN ==="
+          gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mahoraga-jar
+          path: ${{ steps.proj.outputs.dir }}/build/libs/*.jar
