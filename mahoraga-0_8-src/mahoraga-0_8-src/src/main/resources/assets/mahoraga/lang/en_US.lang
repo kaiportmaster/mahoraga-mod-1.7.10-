@@ -1,0 +1,26 @@
+item.mahoraga.talisman.name=Ten Shadows Talisman
+key.categories.mahoraga=Mahoraga
+key.mahoraga.heavy=Heavy punch
+key.mahoraga.uppercut=Uppercut / Sword thrust
+key.mahoraga.double=Double punch / Sword combo
+key.mahoraga.kick=Kick
+key.mahoraga.sweep=Sweeping kick
+key.mahoraga.charge=Charge attack
+key.mahoraga.slam=Ground slam
+key.mahoraga.grab=Grab and throw
+key.mahoraga.throw=Throw object
+key.mahoraga.counter=Counterattack
+key.mahoraga.world=World Slash
+key.mahoraga.sword=Toggle sword mode
+key.mahoraga.mode=Change combat mode
+key.mahoraga.lock=Lock target
+key.mahoraga.desummon=Desummon (hold)
+key.mahoraga.punch=Punch / Horizontal slash
+key.mahoraga.vertical=Vertical slash
+key.mahoraga.block=Block
+key.mahoraga.run=Run
+key.mahoraga.fastwalk=Fast walk
+
+tile.mahoraga.altar.name=Ten Shadows Altar
+key.mahoraga.hudmode=Adaptation panel: compact / detailed / hidden
+key.mahoraga.hudcorner=Adaptation panel: move corner

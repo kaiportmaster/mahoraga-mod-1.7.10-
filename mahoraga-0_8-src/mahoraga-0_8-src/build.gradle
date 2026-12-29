@@ -1,0 +1,9 @@
+plugins {
+    id 'java'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
+}
+group = 'mahoraga'
+version = "0.8"
+java { toolchain { languageVersion = JavaLanguageVersion.of(8) } }
+minecraft { mcVersion = '1.7.10' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

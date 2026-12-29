@@ -1,0 +1,4 @@
+{
+  "song": { "category": "record", "sounds": [ { "name": "song", "stream": true } ] },
+  "wheel": { "category": "player", "sounds": [ "wheel" ] }
+}
